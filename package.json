@@ -1,0 +1,63 @@
+{
+  "name": "@rankigi/sdk",
+  "version": "1.0.0",
+  "description": "KYA-compliant execution proof for AI agents",
+  "license": "MIT",
+  "author": "Rankigi <hello@rankigi.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rankigi-inc/rankigi-sdk.git"
+  },
+  "homepage": "https://rankigi.com/standard",
+  "bugs": {
+    "url": "https://github.com/rankigi-inc/rankigi-sdk/issues"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "governance",
+    "audit",
+    "compliance",
+    "kya",
+    "proof",
+    "langchain",
+    "observability",
+    "tamper-evident"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./langchain": {
+      "types": "./dist/langchain.d.ts",
+      "default": "./dist/langchain.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/__tests__/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
